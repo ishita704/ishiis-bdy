@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happiesttt bdyyyy ishiiiiii❤️</title>
+    
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #ff85a2;
+            --secondary: #ffb7c5;
+            --dark: #4a4a4a;
+            --success: #4caf50;
+            --error: #f44336;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f3;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* --- PHONE LOCK SCREEN STYLES --- */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #ff85a2, #ffb7c5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            color: white;
+        }
+
+        #lock-screen h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+        }
+
+        #pin-display {
+            font-size: 2.5rem;
+            letter-spacing: 8px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 10px 30px;
+            border-radius: 50px;
+            min-width: 150px;
+            backdrop-filter: blur(5px);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        .pin-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .pin-pad button {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .pin-pad button:active {
+            background: white;
+            color: var(--primary);
+            transform: scale(0.9);
+        }
+
+        /* --- FLOATING MUSIC BUTTON --- */
+        #music-control-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 999;
+            display: none; 
+            transition: transform 0.2s;
+        }
+
+        /* --- MAIN CONTENT STYLES --- */
+        #main-content {
+            display: none;
+            padding: 30px 20px;
+            max-width: 900px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .main-title {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        /* Cake Section */
+        .cake-container {
+            margin: 40px auto;
+            cursor: pointer;
+            display: inline-block;
+            background: white;
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .cake {
+            font-size: 90px;
+            transition: transform 0.3s;
+        }
+
+        .cake:hover {
+            transform: scale(1.1);
+        }
+
+        #cake-instruction {
+            color: var(--dark);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* QUIZ SECTION STYLES */
+        #quiz-section {
+            display: none;
+            background: white;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-options button {
+            background: #fff0f3;
+            border: 2px solid var(--secondary);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .quiz-options button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Photos Gallery */
+        .gallery-title {
+            color: var(--dark);
+            margin-top: 50px;
+            font-size: 1.8rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px auto;
+            padding: 10px;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .photo-card p {
+            margin: 10px 0 0 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .message {
+            display: none;
+            color: #e91e63;
+            font-weight: bold;
+            margin-top: 12px !important;
+            font-size: 1.1rem !important;
+            background: #ffe4ec;
+            padding: 8px;
+            border-radius: 8px;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Flower Bouquet */
+        #bouquet-section {
+            display: none;
+            margin-top: 60px;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .bouquet {
+            font-size: 110px;
+            animation: swing 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes swing {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Local Audio Configuration (Direct folder source) -->
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="lock-screen">
+        <h1>🔒 Enter Birthday PIN</h1>
+        <div id="pin-display">____</div>
+        <div class="pin-pad">
+            <button onclick="pressPin('1')">1</button>
+            <button onclick="pressPin('2')">2</button>
+            <button onclick="pressPin('3')">3</button>
+            <button onclick="pressPin('4')">4</button>
+            <button onclick="pressPin('5')">5</button>
+            <button onclick="pressPin('6')">6</button>
+            <button onclick="pressPin('7')">7</button>
+            <button onclick="pressPin('8')">8</button>
+            <button onclick="pressPin('9')">9</button>
+            <button onclick="clearPin()">C</button>
+            <button onclick="pressPin('0')">0</button>
+            <button onclick="checkPin()">OK</button>
+        </div>
+    </div>
+
+    <button id="music-control-btn" onclick="toggleMusic()">🔊</button>
+
+    <div id="main-content">
+        <h1 class="main-title">Happy Birthday to My Bestest Friend! 🎉</h1>
+        
+        <p id="typing-text" style="color: #666; font-size: 1.2rem; font-weight: 500; min-height: 30px; margin-bottom: 20px;"></p>
+
+        <div class="cake-container" onclick="cutCake()">
+            <div id="cake-emoji" class="cake">🎂</div>
+            <p id="cake-instruction">👇 Tap the cake to cut it!</p>
+        </div>
+
+        <div id="quiz-section">
+            <h3 style="color: var(--primary); margin-top: 0;">🧠 Quick Bestie Quiz!</h3>
+            <p style="color: #777; font-size: 0.9rem;">Prove you are my real best friend to unlock your gifts! 😉</p>
+            <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;">
+            <div id="quiz-container">
+                <div class="quiz-question" id="question-text">Question loading...</div>
+                <div class="quiz-options" id="options-container"></div>
+            </div>
+        </div>
+
+        <div id="gallery-section" style="display: none;">
+            <h2 class="gallery-title">✨ Our Beautiful Memories (Click them) ✨</h2>
+            <div class="gallery">
+                
+               
+                <div class="photo-card" onclick="showMessage(this)">
+                    <img src="ishi3.jpeg" alt="Memory 2">
+                    <p>(Click to read note)</p>
+                    <p class="message">Thank you for always listening to my endless dramas! 😂🥂</p>
+                </div>
+
+                <div class="photo-card" onclick="showMessage(this)">
+                    <img src="ishi2.jpeg" alt="Memory 3">
+                    <p>(Click to read note)</p>
+                    <p class="message">May this year bring you endless joy and success! 🌟</p>
+                </div>
+
+                <div class="photo-card" onclick="showMessage(this)">
+                    <img src="ishi4.jpeg" alt="Memory 3">
+                    <p>(Click to read note)</p>
+                    <p class="message">may be your bdy be shine and happy ! 🌟</p>
+
+                </div>
+                <div class="photo-card" onclick="showMessage(this)">
+                    <img src="ishi5.jpeg" alt="Memory 3">
+                    <p>(Click to read note)</p>
+                    <p class="message"> alwayss be happyyyy 🌟</p>
+                </div>
+                
+                <div id="letter-note-section">
+                <h2>A Special Note For You 📝</h2>
+                <div class="note-content">
+                    Dear Ishi,
+                    happiestttt bdyyyy ishiiii ..u r the best in whole world for all person ..see ishii m jyada kuch kr nhi payi bt mne jitna try kra h m kr rhi hu..baki baate baad me first to 
+                    jaipur aake muje paaaarty chahiye and thnqq so much mere nkhre jhelne ke liye or hr baat sunne ke liyee ..ikneww m syd thodi gusse wali hu nhkre h mere kya kru yrr m mere gusse
+                    ko cntrl krti hu bt nhi ho pata h m to khti b hu mt kra kro mujse baat aap hi krte h yrrr bt m jse b hu yhi hu baki to apka bdy h enjoy kro mst ache se celebrate kro happy rho
+                     aaj kl nhi hmesha hiii once again wish u a very very happiestt bdyyyyyy 🎀😏
+                     ✨
+
+                    Happy Birthday once again! 💖
+                </div>
+            
+
+        </div>
+                
+
+           
+        </div>
+
+        <div id="bouquet-section">
+            <div class="bouquet">💐</div>
+            <h2 style="color: var(--primary); margin-top: 10px;">A Cute Bouquet For You!</h2>
+            <p style="color: #555;">May your life always blossom like these flowers.</p>
+        </div>
+    </div>
+
+    <script>
+        let currentPin = "";
+        const correctPin = "2306"; 
+
+        let typingIndex = 0;
+        let typingText = "A small surprise for uhh to make ur special day more special so click and seee  ✨"; 
+
+        const quizData = [
+            {
+                question: "1. Mera sabse bada endless drama kaun jhelta hai? 😂",
+                options: ["Koi nahi", "Tum (Obviously!) 💖", "Padosi"],
+                correct: 1 
+            },
+            {
+                question: "2. Jab main gusse me hoti hu, toh mujhe handle karne ka best tarika?",
+                options: ["Chup rehna 🤫", "Chocolate dena 🍫", "Bahane banana"],
+                correct: 0
+            },
+            {
+                question: "3. Hum dono ki jodi kaisi lagti hai?",
+                options: ["Tom & Jerry jaisi 🐱🐭", "Ekdum boring", "Normal dosto jaisi"],
+                correct: 0
+            }
+        ];
+        let currentQuestionIndex = 0;
+        const music = document.getElementById('bgMusic');
+
+        function pressPin(num) {
+            if (currentPin.length < 4) {
+                currentPin += num;
+                updateDisplay();
+            }
+        }
+
+        function clearPin() {
+            currentPin = "";
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const display = document.getElementById('pin-display');
+            display.innerText = currentPin.padEnd(4, "_");
+        }
+
+        function checkPin() {
+            if (currentPin === correctPin) {
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('music-control-btn').style.display = 'block'; 
+                
+                typeWriter(); 
+                
+                // Local server/relative source path playback activation
+                if (music) {
+                    music.play().catch(error => {
+                        console.log("Local audio autoplay failed:", error);
+                    });
+                }
+            } else {
+                alert("Galat PIN hai! Ek baar fir socho 🤔");
+                clearPin();
+            }
+        }
+
+        function typeWriter() {
+            if (typingIndex < typingText.length) {
+                document.getElementById("typing-text").innerHTML += typingText.charAt(typingIndex);
+                typingIndex++;
+                setTimeout(typeWriter, 60);
+            }
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('music-control-btn');
+            if (music) {
+                if (!music.paused) { 
+                    music.pause();
+                    btn.innerText = "🔇";
+                } else {
+                    music.play();
+                    btn.innerText = "🔊";
+                }
+            }
+        }
+
+        function cutCake() {
+            document.getElementById('cake-emoji').innerHTML = "🍰";
+            document.getElementById('cake-instruction').innerHTML = "<b>Yaaay! Cake cut ho gaya! 🎉</b>";
+            
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+
+            document.getElementById('quiz-section').style.display = 'block';
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            const currentQuiz = quizData[currentQuestionIndex];
+            document.getElementById('question-text').innerText = currentQuiz.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = ""; 
+
+            currentQuiz.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.innerText = option;
+                button.onclick = () => checkQuizAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkQuizAnswer(selectedIndex) {
+            const currentQuiz = quizData[currentQuestionIndex];
+            if (selectedIndex === currentQuiz.correct) {
+                currentQuestionIndex++;
+                
+                confetti({ particleCount: 50, spread: 40, origin: { y: 0.8 } });
+
+                if (currentQuestionIndex < quizData.length) {
+                    loadQuizQuestion();
+                } else {
+                    document.getElementById('quiz-section').style.display = 'none';
+                    document.getElementById('gallery-section').style.display = 'block';
+                    document.getElementById('bouquet-section').style.display = 'block';
+                    
+                    let duration = 3 * 1000;
+                    let end = Date.now() + duration;
+
+                    (function frame() {
+                        confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 } });
+                        confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 } });
+                        if (Date.now() < end) { requestAnimationFrame(frame); }
+                    }());
+                }
+            } else {
+                alert("Oops! Galat jawab. Dubara koshish karo! 😜");
+            }
+        }
+
+        function showMessage(card) {
+            const msg = card.querySelector('.message');
+            if(msg.style.display === 'block') {
+                msg.style.display = 'none';
+            } else {
+                msg.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
